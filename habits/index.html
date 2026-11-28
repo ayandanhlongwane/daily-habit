@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#c9dde8">
+<title>Daily Habits</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg1:#c9dde8;--bg2:#eef3f6;--ink:#111;--mute:#6b777f;--glass:rgba(255,255,255,.62);--line:rgba(0,0,0,.08);--sheet:rgba(255,255,255,.94);--soft:#e8eef2;--pill:#111;--pillink:#fff;--down:#c8402b;--ok:#16875a;--navbg:#f3f3f3;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#1d2a33;--bg2:#12181d;--ink:#f1f4f6;--mute:#9aa6af;--glass:rgba(20,28,34,.6);--line:rgba(255,255,255,.1);--sheet:rgba(26,34,40,.95);--soft:#2a343b;--pill:#f1f4f6;--pillink:#111;--down:#ff7a63;--ok:#3ccf93;--navbg:#232c33}}
+:root[data-theme="dark"]{--bg1:#1d2a33;--bg2:#12181d;--ink:#f1f4f6;--mute:#9aa6af;--glass:rgba(20,28,34,.6);--line:rgba(255,255,255,.1);--sheet:rgba(26,34,40,.95);--soft:#2a343b;--pill:#f1f4f6;--pillink:#111;--down:#ff7a63;--ok:#3ccf93;--navbg:#232c33}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);min-height:100%;background:radial-gradient(60% 35% at 90% 0%,rgba(247,166,216,.35),transparent),radial-gradient(55% 35% at 0% 25%,rgba(201,184,255,.3),transparent),linear-gradient(180deg,var(--bg1),var(--bg2) 65%) fixed}
+#app{max-width:480px;margin:0 auto;padding:18px 18px 120px}
+h1{font-weight:300;font-size:30px;letter-spacing:-.02em;margin:16px 0 4px}
+.sub{color:var(--mute);font-size:14px;margin:0}
+.top{display:flex;justify-content:space-between;align-items:center;font-weight:600}
+.card{position:relative;overflow:hidden;border-radius:26px;padding:20px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.card::after{content:"";position:absolute;right:-60px;bottom:-70px;width:220px;height:220px;border-radius:50%;background:conic-gradient(from 200deg,#ffb7c5,#ffd9a8,#f7a6d8,#c9b8ff,#ffb7c5);filter:blur(34px);opacity:.4;pointer-events:none}
+.card>*{position:relative;z-index:1}
+.row{display:flex;gap:12px;align-items:center}
+.btn{flex:1;border:0;border-radius:99px;padding:14px;font:inherit;font-weight:500;font-size:15px;cursor:pointer;background:var(--pill);color:var(--pillink)}
+.btn.alt{background:var(--glass);color:var(--ink);border:1px solid var(--line)}
+button:active{transform:scale(.97)}
+.chip{border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:99px;padding:8px 14px;font:inherit;font-size:13px;color:var(--ink);cursor:pointer}
+.pill{background:var(--glass);border:1px solid var(--line);border-radius:99px;padding:7px 13px;font-size:12.5px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.week{display:flex;gap:6px;margin:16px 0}
+.wd{flex:1;border:1px solid var(--line);background:var(--glass);border-radius:16px;padding:8px 0;font:inherit;font-size:11px;color:var(--mute);cursor:pointer;display:grid;gap:2px;place-items:center}
+.wd b{font-size:15px;font-weight:500;color:var(--ink)}
+.wd.on{background:var(--pill);color:var(--pillink)}.wd.on b{color:var(--pillink)}
+.wd:disabled{opacity:.4;cursor:default}
+.ring{width:84px;height:84px;flex:none}.ring circle{fill:none;stroke-width:9}
+.list{background:var(--sheet);border-radius:26px;padding:6px 16px;margin-top:16px;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.hb{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}.hb:last-child{border:0}
+.chk{width:44px;height:44px;border-radius:50%;border:2px solid var(--mute);background:none;flex:none;cursor:pointer;display:grid;place-items:center;color:#fff;transition:background .2s,border-color .2s}
+.chk svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;opacity:0;transition:opacity .2s}
+.chk.on svg{opacity:1}
+.hb .m{flex:1;min-width:0;cursor:pointer}.hb .m b{display:block;font-weight:500;font-size:16px}.hb .m span{font-size:12px;color:var(--mute)}
+.hb.dn .m b{text-decoration:line-through;color:var(--mute)}
+.empty{text-align:center;color:var(--mute);padding:34px 10px;font-size:14px;line-height:1.6}
+.heat{display:grid;grid-template-rows:repeat(7,1fr);grid-auto-flow:column;gap:4px;margin-top:12px}
+.heat i{aspect-ratio:1;border-radius:4px;background:var(--pill)}
+.mini{display:flex;gap:22px;font-size:13px;color:var(--mute)}.mini b{display:block;color:var(--ink);font-weight:500;font-size:20px}
+.dots{display:flex;gap:6px;margin-top:10px}.dots i{width:22px;height:22px;border-radius:50%;background:var(--soft);display:block}
+.hc{padding:14px 0;border-bottom:1px solid var(--line)}.hc:last-child{border:0}
+.track{height:6px;border-radius:9px;background:var(--soft);overflow:hidden;margin-top:10px}.track i{display:block;height:100%;border-radius:9px}
+nav{position:fixed;left:16px;right:16px;max-width:448px;margin:0 auto;bottom:calc(12px + env(safe-area-inset-bottom,0px));background:var(--navbg);border-radius:99px;padding:12px 10px 14px;display:flex;justify-content:space-around;z-index:5;box-shadow:0 8px 28px rgba(0,0,0,.18)}
+nav button{position:relative;flex:1;border:0;background:none;color:var(--mute);display:grid;place-items:center;height:40px;cursor:pointer;padding:0}
+nav button.on{color:var(--ink)}
+nav svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+nav .add{color:var(--ink)}
+nav button:not(.add)::after{content:"";position:absolute;left:50%;bottom:-9px;width:44px;height:3px;border-radius:3px;background:var(--ink);transform:translateX(-50%) scaleX(0);transition:transform .25s}
+nav button.on::after{transform:translateX(-50%) scaleX(1)}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:20;display:none;align-items:flex-end;justify-content:center}.ov.show{display:flex}
+.sheet{background:var(--sheet);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);width:100%;max-width:480px;max-height:92%;overflow:auto;border-radius:28px 28px 0 0;padding:22px 20px calc(22px + env(safe-area-inset-bottom,0px));animation:up .22s ease-out}
+@keyframes up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+@keyframes fi{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.sheet h2{font-weight:400;font-size:22px;margin:0 0 6px}
+label{display:block;font-size:12px;color:var(--mute);margin:14px 0 6px}
+input,textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--soft);border:1px solid transparent;border-radius:16px;padding:13px 14px}
+textarea{font-size:12px;min-height:90px}
+input:focus,textarea:focus,button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.cc{border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:99px;padding:9px 14px;font:inherit;font-size:14px;cursor:pointer}
+.cc.on{background:var(--pill);color:var(--pillink);border-color:transparent;font-weight:500}
+.del{color:var(--down);background:none;border:0;font:inherit;font-weight:500;padding:14px;width:100%;cursor:pointer}
+.msg{font-size:13px;min-height:18px;margin:8px 0 0;color:var(--mute)}
+.link{background:none;border:0;color:var(--mute);font:inherit;font-size:13px;text-decoration:underline;cursor:pointer;padding:4px 0}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(92px + env(safe-area-inset-bottom,0px));background:var(--pill);color:var(--pillink);padding:12px 18px;border-radius:99px;font-size:14px;z-index:30;display:flex;gap:14px;align-items:center;box-shadow:0 8px 24px rgba(0,0,0,.25);max-width:92%;animation:fi .25s}
+.toast button{background:none;border:0;color:inherit;font:inherit;font-weight:600;text-decoration:underline;cursor:pointer;padding:0}
+#cf{position:fixed;inset:0;pointer-events:none;z-index:40}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<nav id="nav" aria-label="Main"></nav>
+<div id="toast" role="status" aria-live="polite"></div><canvas id="cf" aria-hidden="true"></canvas>
+<div class="ov" id="ov"><div class="sheet" id="sh" role="dialog" aria-modal="true"></div></div>
+<script>
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const iso=d=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const D=s=>new Date(s+"T00:00:00"),today=()=>iso(new Date());
+const DN=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],ORDER=[1,2,3,4,5,6,0];
+const S={tab:"today",date:today(),edit:null,days:[],f:null};
+let H=[],L={},N={},REM=false,NAME="";
+try{H=JSON.parse(localStorage.getItem("hb_h")||"[]");L=JSON.parse(localStorage.getItem("hb_l")||"{}");N=JSON.parse(localStorage.getItem("hb_n")||"{}");REM=localStorage.getItem("hb_rem")=="1";NAME=localStorage.getItem("hb_name")||""}catch(e){}
+const save=()=>{try{localStorage.setItem("hb_h",JSON.stringify(H));localStorage.setItem("hb_l",JSON.stringify(L));localStorage.setItem("hb_n",JSON.stringify(N));localStorage.setItem("hb_rem",REM?"1":"0");localStorage.setItem("hb_name",NAME)}catch(e){}};
+const hue=h=>(H.indexOf(h)*57+200)%360,col=h=>`hsl(${hue(h)} 60% 52%)`;
+const done=(id,d)=>(L[d]||[]).includes(id);
+const due=(h,d)=>h.days.includes(D(d).getDay())&&d>=h.created;
+const dueList=d=>H.filter(h=>due(h,d));
+const buzz=()=>{try{navigator.vibrate&&navigator.vibrate(15)}catch(e){}};
+const t12=t=>{const[h,m]=t.split(":").map(Number);return(h%12||12)+":"+String(m).padStart(2,"0")+(h<12?" am":" pm")};
+function streak(h){let n=0,d=new Date();for(let i=0;i<800;i++){const s=iso(d);if(s<h.created)break;if(h.days.includes(d.getDay())){if(done(h.id,s))n++;else if(s!=today())break}d.setDate(d.getDate()-1)}return n}
+function best(h){let b=0,c=0,d=D(h.created);const e=D(today());while(d<=e){const s=iso(d);if(h.days.includes(d.getDay())){if(done(h.id,s)){c++;b=Math.max(b,c)}else if(s!=today())c=0}d.setDate(d.getDate()+1)}return b}
+function rate(h,n){let a=0,b=0,d=new Date();for(let i=0;i<n;i++){const s=iso(d);if(due(h,s)){if(done(h.id,s)){a++;b++}else if(s!=today())b++}d.setDate(d.getDate()-1)}return b?Math.round(a/b*100):0}
+const greet=()=>{const h=new Date().getHours();return(h<12?"Good morning":h<17?"Good afternoon":"Good evening")+(NAME?", "+esc(NAME):"")};
+const sched=h=>h.days.length==7?"Every day":h.days.length==5&&![0,6].some(x=>h.days.includes(x))?"Weekdays":ORDER.filter(x=>h.days.includes(x)).map(x=>DN[x]).join(", ");
+const CK='<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+
+function todayV(){
+  const ds=S.date,dl=dueList(ds),dn=dl.filter(h=>done(h.id,ds)).length,p=dl.length?dn/dl.length:0,C=263.9;
+  const mon=new Date();mon.setDate(mon.getDate()-((mon.getDay()+6)%7));
+  const wk=Array.from({length:7},(_,i)=>{const d=new Date(mon);d.setDate(mon.getDate()+i);return d});
+  const top=Math.max(0,...H.map(streak));
+  return `<div class="top"><span>Daily Habits</span><span class="pill">Best streak: ${top} day${top==1?"":"s"}</span></div>
+  <h1>${greet()}</h1><p class="sub">${D(ds).toLocaleDateString("en",{weekday:"long",month:"long",day:"numeric"})}</p>
+  <div class="week">${wk.map(d=>{const s=iso(d);return `<button class="wd ${s==ds?"on":""}" ${s>today()?"disabled":""} onclick="S.date='${s}';go()">${DN[d.getDay()].slice(0,3)}<b>${d.getDate()}</b></button>`}).join("")}</div>
+  <div class="card"><div class="row"><svg class="ring" viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" stroke="var(--soft)"/><circle cx="50" cy="50" r="42" stroke="var(--ink)" stroke-linecap="round" stroke-dasharray="${C*p} ${C}" transform="rotate(-90 50 50)"/></svg>
+  <div><div style="font-size:30px;font-weight:300">${Math.round(p*100)}%</div><div class="sub">${dl.length?dn+" of "+dl.length+" done":"Nothing scheduled"}</div></div></div></div>
+  <div class="list">${dl.length?dl.map(h=>{const d=done(h.id,ds),n=streak(h);return `<div class="hb ${d?"dn":""}"><button class="chk ${d?"on":""}" style="${d?`background:${col(h)};border-color:${col(h)}`:""}" aria-label="Mark ${esc(h.name)} ${d?"not done":"done"}" onclick="tog('${h.id}')">${CK}</button><div class="m" onclick="openForm('${h.id}')"><b>${esc(h.name)}</b><span>${n?n+" day streak":"Start your streak"}${h.time?" · Reminder "+t12(h.time):""}</span></div></div>`}).join(""):
+  `<div class="empty">${H.length?"No habits scheduled for this day.":"No habits yet.<br>Add one small habit you can do every day."}<br><br>${H.length?"":`<button class="chip" onclick="openForm()">Add your first habit</button> <button class="chip" onclick="demo()">Try samples</button>`}</div>`}</div>`}
+
+function progV(){
+  const t=today(),cells=[];let sd=new Date();sd.setDate(sd.getDate()-77);sd.setDate(sd.getDate()-sd.getDay());
+  for(let d=new Date(sd);iso(d)<=t;d.setDate(d.getDate()+1)){const s=iso(d),dl=dueList(s);cells.push(dl.length?dl.filter(h=>done(h.id,s)).length/dl.length:null)}
+  const all=H.length?Math.round(H.reduce((a,h)=>a+rate(h,30),0)/H.length):0;
+  return `<div class="top"><span>Progress</span></div><h1>Your consistency</h1><p class="sub">Last 30 days across all habits</p>
+  <div class="card" style="margin-top:16px"><div class="mini"><div>Completion<b>${all}%</b></div><div>Habits<b>${H.length}</b></div><div>Check-ins<b>${Object.values(L).reduce((a,x)=>a+x.length,0)}</b></div></div>
+  <div class="heat">${cells.map(v=>`<i style="${v===null?"opacity:.07":`opacity:${v?.2+.8*v:.07}`}"></i>`).join("")}</div><p class="sub" style="margin-top:10px;font-size:12px">Darker squares mean more habits done that day</p></div>
+  <div class="list">${H.length?H.map(h=>{const d=new Date(),dots=[];for(let i=6;i>=0;i--){const x=new Date(d);x.setDate(d.getDate()-i);const s=iso(x);dots.push(`<i style="${done(h.id,s)?`background:${col(h)}`:due(h,s)?"":"opacity:.35"}" title="${s}"></i>`)}
+  return `<div class="hc"><div class="row" style="justify-content:space-between"><b style="font-weight:500">${esc(h.name)}</b><span class="sub">${rate(h,30)}% this month</span></div><div class="sub" style="margin-top:4px">Streak ${streak(h)} · Best ${best(h)} · ${sched(h)}</div><div class="dots">${dots.join("")}</div><div class="track"><i style="width:${rate(h,30)}%;background:${col(h)}"></i></div></div>`}).join(""):`<div class="empty">Add a habit to see your progress.</div>`}</div>`}
+
+function go(){
+  $("#app").innerHTML={today:todayV,prog:progV}[S.tab]();
+  const ic={today:'<circle cx="12" cy="12" r="8.5"/><path d="M8.5 12.3l2.5 2.5 4.5-5"/>',prog:'<path d="M5 20v-8M12 20V5M19 20v-5"/>',set:'<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>'};
+  const tb=(k,l)=>`<button class="${S.tab==k?"on":""}" aria-label="${l}" onclick="S.tab='${k}';go();scrollTo(0,0)"><svg viewBox="0 0 24 24">${ic[k]}</svg></button>`;
+  $("#nav").innerHTML=tb("today","Today")+tb("prog","Progress")+`<button class="add" aria-label="Add habit" onclick="openForm()"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><path d="M12 8v8M8 12h8"/></svg></button><button onclick="openSet()" aria-label="Settings"><svg viewBox="0 0 24 24">${ic.set}</svg></button>`;
+}
+function tog(id,d){
+  d=d||S.date;const a=L[d]||(L[d]=[]),i=a.indexOf(id);
+  if(i<0){a.push(id);buzz()}else a.splice(i,1);
+  if(!a.length)delete L[d];
+  save();go();
+  const dl=dueList(d);if(i<0&&dl.length&&dl.every(h=>done(h.id,d))){confetti();toast("All done for the day. Nice work.")}
+}
+let _tt;
+function toast(m,undo){clearTimeout(_tt);const el=$("#toast");el.innerHTML=`<div class="toast"><span>${esc(m)}</span>${undo?'<button id="ud">Undo</button>':""}</div>`;if(undo)$("#ud").onclick=()=>{clearTimeout(_tt);el.innerHTML="";undo()};_tt=setTimeout(()=>el.innerHTML="",5000)}
+function confetti(){
+  if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+  const c=$("#cf"),x=c.getContext("2d");c.width=innerWidth;c.height=innerHeight;
+  const cols=["#ffb7c5","#ffd9a8","#f7a6d8","#c9b8ff","#8fd6b0"];
+  const p=Array.from({length:70},()=>({x:innerWidth/2,y:innerHeight*.6,vx:(Math.random()-.5)*12,vy:-Math.random()*14-4,s:5+Math.random()*5,c:cols[Math.random()*5|0],r:Math.random()*6}));
+  let f=0;(function t(){x.clearRect(0,0,c.width,c.height);p.forEach(q=>{q.x+=q.vx;q.y+=q.vy;q.vy+=.4;q.r+=.2;x.fillStyle=q.c;x.save();x.translate(q.x,q.y);x.rotate(q.r);x.fillRect(-q.s/2,-q.s/2,q.s,q.s*.6);x.restore()});if(++f<90)requestAnimationFrame(t);else x.clearRect(0,0,c.width,c.height)})();
+}
+function demo(){
+  const mk=(n,days,time)=>({id:"d"+n.length+Math.random().toString(36).slice(2,5),name:n,days,time,created:today()});
+  H=[mk("Drink 2 litres of water",[0,1,2,3,4,5,6],"10:00"),mk("Read 10 pages",[0,1,2,3,4,5,6],"20:30"),mk("Walk 20 minutes",[1,2,3,4,5],""),mk("Stretch",[0,1,2,3,4,5,6],"")];
+  save();go();toast("Sample habits added. Delete them any time in Settings.");
+}
+
+/* Sheets */
+const show=h=>{$("#sh").innerHTML=h;$("#ov").classList.add("show")};
+const hide=()=>{$("#ov").classList.remove("show");$("#sh").innerHTML=""};
+$("#ov").addEventListener("click",e=>{if(e.target.id=="ov")hide()});
+document.addEventListener("keydown",e=>{if(e.key=="Escape")hide()});
+function openForm(id){
+  S.edit=id||null;const h=id&&H.find(x=>x.id==id);S.days=h?[...h.days]:[0,1,2,3,4,5,6];S.f=h?{n:h.name,t:h.time}:{n:"",t:""};form();
+  if(!id)setTimeout(()=>{const a=$("#nm");a&&a.focus()},80);
+}
+function form(){
+  show(`<h2>${S.edit?"Edit habit":"New habit"}</h2>
+  <label for="nm">Habit name</label><input id="nm" maxlength="60" placeholder="e.g. Drink water, Read, Pray" value="${esc(S.f.n)}">
+  <label>Repeat on</label><div class="chips">${ORDER.map(d=>`<button type="button" class="cc ${S.days.includes(d)?"on":""}" onclick="day(${d})">${DN[d]}</button>`).join("")}</div>
+  <div class="chips" style="margin-top:8px"><button type="button" class="cc" onclick="pre(0)">Every day</button><button type="button" class="cc" onclick="pre(1)">Weekdays</button></div>
+  <label for="tm">Reminder time (optional)</label><div class="row"><input id="tm" type="time" value="${S.f.t||""}"><button type="button" class="link" onclick="$('#tm').value=''">Clear</button></div>
+  <p class="msg" id="err" style="color:var(--down)"></p>
+  <button class="btn" style="width:100%;margin-top:8px" onclick="addH()">Save habit</button>
+  ${S.edit?`<button class="del" onclick="delH('${S.edit}')">Delete habit</button>`:""}`);
+}
+function keep(){S.f={n:$("#nm").value,t:$("#tm").value}}
+function day(d){keep();const i=S.days.indexOf(d);i<0?S.days.push(d):S.days.splice(i,1);form()}
+function pre(k){keep();S.days=k?[1,2,3,4,5]:[0,1,2,3,4,5,6];form()}
+function addH(){
+  const n=$("#nm").value.trim(),t=$("#tm").value;
+  if(!n){$("#err").textContent="Give your habit a name.";return}
+  if(!S.days.length){$("#err").textContent="Pick at least one day.";return}
+  if(S.edit){const h=H.find(x=>x.id==S.edit);Object.assign(h,{name:n,days:[...S.days],time:t});delete N[h.id]}
+  else H.push({id:Date.now().toString(36),name:n,days:[...S.days],time:t,created:today()});
+  save();hide();go();toast(S.edit?"Habit updated":"Habit added");
+  if(t&&!REM)toast("Habit saved. Turn on reminders in Settings to get notified.");
+  tick();
+}
+function delH(id){
+  const i=H.findIndex(h=>h.id==id),h=H.splice(i,1)[0],lg=JSON.parse(JSON.stringify(L));
+  Object.keys(L).forEach(d=>{L[d]=L[d].filter(x=>x!=id);if(!L[d].length)delete L[d]});
+  save();hide();go();toast("Habit deleted",()=>{H.splice(i,0,h);L=lg;save();go()});
+}
+
+/* Reminders */
+const canN=()=>"Notification" in window;
+function status(){
+  if(!canN())return "This browser can't show notifications here. Open the installed app or the hosted site over https.";
+  if(Notification.permission=="denied")return "Notifications are blocked. Allow them in your browser or phone settings for this site.";
+  if(Notification.permission=="granted"&&REM)return "Reminders are on. They fire at your chosen times while the app is open or running in the background, and catch up the next time you open it.";
+  return "Reminders are off.";
+}
+async function enableRem(){
+  if(!canN()){toast("Notifications aren't supported here");return}
+  const p=Notification.permission=="granted"?"granted":await Notification.requestPermission();
+  REM=p=="granted";save();openSet();
+  if(REM){toast("Reminders enabled");tick()}
+}
+function offRem(){REM=false;save();openSet()}
+async function notify(title,body,id){
+  if(canN()&&Notification.permission=="granted"){
+    try{
+      const r=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();
+      const o={body,tag:"h-"+id,icon:"assets/icon-192.png",data:{id},actions:[{action:"done",title:"Mark done"}]};
+      if(r){await r.showNotification(title,o);return}
+      new Notification(title,{body,tag:"h-"+id,icon:o.icon});return;
+    }catch(e){}
+  }
+  toast(title+". "+body);
+}
+function tick(){
+  if(!REM)return;
+  const n=new Date(),d=iso(n),hm=n.toTimeString().slice(0,5);
+  H.forEach(h=>{
+    if(!h.time||hm<h.time||!due(h,d)||done(h.id,d)||N[h.id]==d)return;
+    N[h.id]=d;save();const s=streak(h);
+    notify("Time for "+h.name,s?"Keep your "+s+" day streak going.":"A small step today starts your streak.",h.id);
+  });
+}
+setInterval(tick,20000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden){tick();go()}});
+if("serviceWorker" in navigator)navigator.serviceWorker.addEventListener("message",e=>{if(e.data&&e.data.done){tog(e.data.done,today())}});
+function fromUrl(){try{const u=new URL(location.href),id=u.searchParams.get("done");if(id&&H.some(h=>h.id==id)&&!done(id,today()))tog(id,today());if(id)history.replaceState(null,"",u.pathname)}catch(e){}}
+
+/* Settings and backup */
+function openSet(){
+  show(`<h2>Settings</h2>
+  <label for="nn">Your name (for the greeting)</label><input id="nn" maxlength="30" value="${esc(NAME)}" placeholder="Optional"><button class="btn" style="width:100%;margin-top:10px" onclick="NAME=$('#nn').value.trim();save();hide();go()">Save name</button>
+  <h2 style="margin-top:26px">Reminders</h2><p class="sub">${status()}</p>
+  <div class="row" style="margin-top:12px">${REM&&canN()&&Notification.permission=="granted"?`<button class="btn alt" onclick="offRem()">Turn off</button>`:`<button class="btn" onclick="enableRem()">Enable reminders</button>`}<button class="btn alt" onclick="notify('Test reminder','This is how your reminders will look.','test')">Send test</button></div>
+  <h2 style="margin-top:26px">Backup</h2><p class="sub">Your habits live only in this browser. Back up before clearing browser data or changing phones.</p>
+  <div class="row" style="margin:12px 0"><button class="btn alt" onclick="backup()">Create backup</button><button class="btn alt" onclick="restore()">Restore</button></div>
+  <textarea id="bk" placeholder="Backup text appears here. To restore, paste it here and tap Restore." aria-label="Backup text"></textarea>
+  <p class="msg" id="bm"></p><button class="del" id="wipe" onclick="wipe()">Delete all data</button>`);
+}
+async function backup(){
+  const t=JSON.stringify({app:"daily-habits",v:1,name:NAME,h:H,l:L}),ta=$("#bk");ta.value=t;ta.select();
+  let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){try{ok=document.execCommand("copy")}catch(_){}}
+  $("#bm").textContent=ok?"Backup copied. Paste it somewhere safe, like Notes.":"Backup created. Press and hold the text to copy it."
+}
+function restore(){
+  try{
+    const d=JSON.parse($("#bk").value);if(d.app!="daily-habits"||!Array.isArray(d.h))throw 0;
+    const have=new Set(H.map(h=>h.id));let n=0;d.h.forEach(h=>{if(!have.has(h.id)){H.push(h);n++}});
+    Object.entries(d.l||{}).forEach(([k,v])=>{L[k]=[...new Set([...(L[k]||[]),...v])]});
+    if(!NAME&&d.name)NAME=d.name;save();go();$("#bm").textContent=n+" habit"+(n==1?"":"s")+" restored. Existing ones were kept."
+  }catch(e){$("#bm").textContent="That isn't a valid backup. Paste the full backup text and try again."}
+}
+function wipe(){
+  const b=$("#wipe");if(b.dataset.s!=1){b.dataset.s=1;b.textContent="Tap again to permanently delete everything";return}
+  H=[];L={};N={};NAME="";save();hide();go();
+}
+go();fromUrl();tick();
+if("serviceWorker" in navigator&&location.protocol.startsWith("http")){try{navigator.serviceWorker.register("sw.js")}catch(e){}}
+</script>
+</body>
+</html>
